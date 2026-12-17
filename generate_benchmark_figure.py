@@ -1,5 +1,5 @@
 """
-Read benchmark_results.json and export the figure in vector and raster formats.
+Fig 6: Read benchmark_results.json and export the figure in vector and raster formats.
 """
 from __future__ import annotations
 import json

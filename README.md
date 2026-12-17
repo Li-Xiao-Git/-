@@ -14,8 +14,6 @@ All simulation data are generated internally based on the parameters specified i
 
 With the base seed fixed at `20261204`, the shared data for trial `r` are generated using `default_rng(seed+1000*r)`, while protocol `m` uses `default_rng(seed+10000*r+100*m)` for its communication decisions.
 
-> In addition, a full simulation takes **approximately 30 s** on a laptop-class CPU. Two consecutive runs on the same machine produced **byte-identical JSON files**, as confirmed by matching SHA-256 hashes.
-
 ## Table VI
 
 Under this configuration, running `benchmark_lightcomm.py` generates [`benchmark_results.json`](benchmark_results.json), [`benchmark_metrics.csv`](benchmark_metrics.csv), and [`benchmark_table.tex`](benchmark_table.tex), with the JSON file containing the simulation settings, graph spectral properties, MSE curves, and performance metrics.

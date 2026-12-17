@@ -1,6 +1,6 @@
 # Reproduction
 
-The network used in all ten protocols is shown in [Figure 5](#figure-5). 
+The network used in all ten protocols is shown in [Figure 5](#figure-5) are obtained using [`generate_benchmark_topology.py`](generate_benchmark_topology.py). 
 
 The simulation results in [Table VI](#table-vi) and [Figure 6](#figure-6) are obtained using [`benchmark_lightcomm.py`](benchmark_lightcomm.py).
 

@@ -1,11 +1,12 @@
 # Reproduction
 
-The network used in all ten protocols is shown in [Figure 5](#figure-5). The simulation results in [Table VI](#table-vi) and [Figure 6](#figure-6) are obtained using [`benchmark_lightcomm.py`](benchmark_lightcomm.py).
+The network used in all ten protocols is shown in [Figure 5](#figure-5). 
+The simulation results in [Table VI](#table-vi) and [Figure 6](#figure-6) are obtained using [`benchmark_lightcomm.py`](benchmark_lightcomm.py).
 
 ## Python
 
 ```sh
-python3 benchmark_lightcomm.py
+python benchmark_lightcomm.py
 ```
 
 All simulation data are generated internally based on the parameters specified in the `CONFIG` dictionary at the beginning of the script. To ensure a consistent basis for comparison, all **ten protocols** share the same regression vectors and measurement noise within each trial.
@@ -42,7 +43,7 @@ Figure 5(a) shows the communication graph with 20 nodes and 58 undirected edges.
 Run [`generate_benchmark_topology.py`](generate_benchmark_topology.py) separately to rebuild the graph with seed `20261204` and radius `0.42`. It saves `BenchmarkTopology` in [PDF](BenchmarkTopology.pdf) and [PNG](BenchmarkTopology.png) formats.
 
 ```sh
-python3 generate_benchmark_topology.py
+python generate_benchmark_topology.py
 ```
 
 ## Figure 6
@@ -54,7 +55,7 @@ Based on these results, Figure 6 is automatically generated and exported in [PDF
 The figure can also be regenerated directly from the saved JSON file using [`generate_benchmark_figure.py`](generate_benchmark_figure.py) without repeating the simulations.
 
 ```sh
-python3 generate_benchmark_figure.py
+python generate_benchmark_figure.py
 ```
 
 ## MATLAB cross-check

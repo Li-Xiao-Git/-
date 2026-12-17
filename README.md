@@ -38,7 +38,7 @@ For ease of comparison, the corresponding metrics are summarized in the CSV file
 
 Figure 5(a) shows the communication graph with 20 nodes and 58 undirected edges. Each row of the weight matrix in Figure 5(b) represents a receiver and each column a sender.
 
-[![Figure 5. Communication graph and weight matrix for the 20-node network.](BenchmarkTopology-preview.png)](BenchmarkTopology.pdf)
+[![Figure 5. Communication graph and weight matrix for the 20-node network.](./BenchmarkTopology.png)](BenchmarkTopology.pdf)
 
 Run [`generate_benchmark_topology.py`](generate_benchmark_topology.py) separately to rebuild the graph with seed `20261204` and radius `0.42`. It saves `BenchmarkTopology` in [PDF](BenchmarkTopology.pdf) and [PNG](BenchmarkTopology.png) formats.
 
@@ -50,7 +50,7 @@ python3 generate_benchmark_topology.py
 
 Based on these results, Figure 6 is automatically generated and exported in [PDF](BenchmarkResults.pdf), [EPS](BenchmarkResults.eps), [SVG](BenchmarkResults.svg), and [PNG](BenchmarkResults.png) formats under the common filename `BenchmarkResults`.
 
-[![Figure 6. Learning curves, rate vs. accuracy, and rate vs. convergence for the ten protocols.](BenchmarkResults-preview.png)](BenchmarkResults.pdf)
+[![Figure 6. Learning curves, rate vs. accuracy, and rate vs. convergence for the ten protocols.](./BenchmarkResults.svg)](BenchmarkResults.pdf)
 
 The figure can also be regenerated directly from the saved JSON file using [`generate_benchmark_figure.py`](generate_benchmark_figure.py) without repeating the simulations.
 

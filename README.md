@@ -1,7 +1,6 @@
 # Reproducing Table VI and Figure 4
 
-This guide accompanies Appendix B, “Reproducible Benchmark,” of *Communication-Efficient Approaches and Strategies for Distributed Estimation: A Unified Review* by Tiancheng Li, Xiao Li, and Guchong Li. It covers the reproduction procedure on pages 16–17.
-
+This guide accompanies Appendix B, “Reproducible Benchmark,” of *Communication-Efficient Approaches and Strategies for Distributed Estimation: A Unified Review* 
 The paper compares **eight communication protocols** under the same adapt-then-combine (ATC) diffusion LMS estimator. The current scripts also run **Partial diffusion** and **Flooding**. The first eight rows of the output correspond to Table VI. The commands below export those rows and redraw Figure 4 without changing the simulation.
 
 [Table VI rows](TableVI.tex) · [Redrawn Figure 4](Figure4.pdf) · [All ten protocols (CSV)](benchmark_metrics.csv) · [Full results (JSON)](benchmark_results.json)

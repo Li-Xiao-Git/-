@@ -34,7 +34,7 @@ For ease of comparison, the corresponding metrics are summarized in the CSV file
 | Partial diffusion | 5.80 | 2.900 | −41.3 | 131 |
 | Flooding | 111.80 | 111.800 | −43.0 | 110 |
 
-## Figure 5
+## Figure 6
 
 Based on these results, Figure 5 is automatically generated and exported in [PDF](BenchmarkResults.pdf), [EPS](BenchmarkResults.eps), [SVG](BenchmarkResults.svg), and [PNG](BenchmarkResults.png) formats under the common filename `BenchmarkResults`.
 

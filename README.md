@@ -1,6 +1,6 @@
 # Reproduction
 
-The simulation results in [Table VI](#table-vi) and [Figure 5](#figure-5) are obtained using [`benchmark_lightcomm.py`](benchmark_lightcomm.py), which requires only **Python 3**, **NumPy**, and **Matplotlib**.
+The simulation results in [Table VI](#table-vi) and [Figure 6](#figure-5) are obtained using [`benchmark_lightcomm.py`](benchmark_lightcomm.py), which requires only **Python 3**, **NumPy**, and **Matplotlib**.
 
 ## Python
 

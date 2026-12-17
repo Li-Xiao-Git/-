@@ -1,16 +1,14 @@
-"""
-Fig 5
-"""
-import numpy as np
+"""Fig. 5. Save one PNG and one PDF next to this script."""
+from pathlib import Path
 
+import numpy as np
 from matplotlib import rcParams
 from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 from matplotlib.figure import Figure
 from matplotlib.patches import Circle
-from pathlib import Path
 
-
+# Original 20-node network and Metropolis weights. Rows are receivers, columns are senders.
 n = 20
 points = np.random.default_rng(20261204).random((n, 2))
 dist = np.linalg.norm(points[:, None] - points[None, :], axis=2)
@@ -40,16 +38,22 @@ for node, (x, y) in enumerate(xy, 1):
             color="white", fontsize=10.85, zorder=4)
 
 mat = fig.add_axes([274 / 551, 49 / 273, 214 / 551, 214 / 273])
+# Draw only nonzero weights. All other positions show the opaque white background.
+mat.set_facecolor("#FFFFFF")
+mat.grid(False)
+visible = np.ma.masked_equal(W, 0.0)
 cmap = LinearSegmentedColormap.from_list("weights", [
     (0, "#F5F5F6"), (0.15, "#C0CBE8"), (0.35, "#8C9EDB"),
     (0.55, "#5169C2"), (0.80, "#212EA7"), (1, "#00008B")], N=512)
-
+# Start the colorbar at pure white without changing any nonzero weight color.
 colors = cmap(np.arange(cmap.N))
-colors[0] = (1, 1, 1, 1)
+vmax = 0.7
+first = int(visible.min() / vmax * cmap.N)
+colors[:first] = np.linspace([1, 1, 1, 1], colors[first], first, endpoint=False)
 cmap = ListedColormap(colors, name="weights")
 grid = np.arange(n + 1) + 0.5
-heat = mat.pcolormesh(grid, grid, W, cmap=cmap, vmin=0, vmax=0.7,
-                      edgecolors="white", linewidth=0.36, antialiased=False)
+heat = mat.pcolor(grid, grid, visible, cmap=cmap, vmin=0, vmax=vmax,
+                      edgecolors="white", linewidth=0.36, antialiased=False, shading="flat")
 ids = np.arange(1, n + 1)
 mat.set(xlim=(0.5, n + 0.5), ylim=(n + 0.5, 0.5), aspect="equal", xticks=ids, yticks=ids)
 mat.tick_params(length=0, pad=4.1, labelsize=7.25)
@@ -67,3 +71,12 @@ cb.outline.set(linewidth=0.35, edgecolor="#ABABAB")
 cb.solids.set_rasterized(False)
 cb.solids.set_edgecolor("face")
 bar.tick_params(labelsize=8.4, length=2.3, width=0.5, pad=2.4)
+cb.set_label(r"Weight ${w_{ij}}$", fontsize=10.2, labelpad=4.7)
+
+for x, title in [(123, "(a)  Communication graph"),
+                 (381, r"(b)  Metropolis weight matrix $\mathbf{W}$")]:
+    fig.text(x / 551, 12 / 273, title, ha="center", va="center", fontsize=12)
+
+out = Path(__file__).resolve().parent
+fig.savefig(out / "BenchmarkTopology.png", dpi=1000, facecolor="#FFFFFF", transparent=False)
+fig.savefig(out / "BenchmarkTopology.pdf", facecolor="#FFFFFF", transparent=False)

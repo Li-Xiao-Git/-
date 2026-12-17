@@ -1,5 +1,5 @@
 """
-读取 benchmark_results.json，输出多格式矢量/位图。
+Read benchmark_results.json and export the figure in vector and raster formats.
 """
 from __future__ import annotations
 import json
@@ -14,7 +14,7 @@ from matplotlib.lines import Line2D
 
 HERE = Path(__file__).resolve().parent
 
-# 名称、颜色、线型、标记
+# Display name, color, line style, marker
 METHODS_STYLE = {
     "Full diffusion":    ("Full diffusion",            "#0072BD", "--", "o"),
     "Gossip":            ("Gossip",                    "#D95319", "--", "s"),
@@ -50,7 +50,7 @@ def make_figure(results, path_stub):
     rate_label = r"Rate $R_{\mathrm{comm}}$"
     rate_scale = "log" if np.all(rates > 0) else "symlog"
 
-    # ========= 基础字体设置 =========
+    # ========= Font settings =========
     plt.rcParams.update({
         "font.family": "serif",
         "font.serif": [FONT],
@@ -61,7 +61,7 @@ def make_figure(results, path_stub):
 
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14, 5))
 
-    # ========= 子图 a：学习曲线 =========
+    # ========= Panel (a) Learning curves =========
     for m in METHODS:
         lab, c, ls, _ = METHODS_STYLE[m]
         ax1.plot(iterations, curves_db[m], label=lab, color=c, linestyle=ls, linewidth=2)
@@ -70,7 +70,7 @@ def make_figure(results, path_stub):
     ax1.set_title("(a) Learning Curves", y=-0.32, fontsize=15)
     ax1.set_xlim(0, horizon)
 
-    # ========= 子图 b：Rate vs. Accuracy，分档色条 =========
+    # ========= Panel (b) Rate vs. accuracy with a discrete colorbar =========
     round_min = min(round_colors)
     round_max = max(max(round_colors), round_min + 1)
     round_bounds = [round_min, *(t for t in (90, 115, 130, 150, 200, 400)
@@ -83,7 +83,7 @@ def make_figure(results, path_stub):
         s = ax2.scatter(r, mse, s=54, marker=mk, c=[rc], cmap=round_cmap, norm=norm,
                         edgecolors="black", linewidth=0.55, label=lab)
 
-    # 帕累托前沿
+    # Pareto frontier
     idx_sort = np.lexsort((steady_mse, rates))
     front = []
     best = np.inf
@@ -97,7 +97,7 @@ def make_figure(results, path_stub):
     ax2.set_title("(b) Rate vs. Accuracy", y=-0.32, fontsize=15)
     fig.colorbar(s, ax=ax2, ticks=round_bounds, spacing="uniform", label=r"Convergence rounds $T_{\mathrm{conv}}$")
 
-    # ========= 子图 c：Rate vs. Convergence =========
+    # ========= Panel (c) Rate vs. convergence =========
     for m, r, tc in zip(METHODS, rates, t_conv):
         lab, c, _, mk = METHODS_STYLE[m]
         yv = tc if tc is not None else horizon
@@ -112,12 +112,12 @@ def make_figure(results, path_stub):
     ax3.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
     ax3.yaxis.set_major_formatter(StrMethodFormatter("{x:g}"))
 
-# ========= 网格设置 =========
+# ========= Grid settings =========
     for ax in (ax1, ax2, ax3):
         ax.grid(c="#dedede")
         ax.set_axisbelow(True)
 
-# ========= 顶部公用协议图例 =========
+# ========= Shared protocol legend above the panels =========
     legend_elements = []
     for m in METHODS:
         lab, c, ls, mk = METHODS_STYLE[m]
@@ -135,7 +135,7 @@ def make_figure(results, path_stub):
                handletextpad=0.5,
                framealpha=0)
 
-    # ========= 布局调整（给顶部图例留空间） =========
+    # ========= Leave room for the legend at the top =========
     plt.tight_layout(rect=[0, 0, 1, 0.93])
 
     stub = Path(path_stub)

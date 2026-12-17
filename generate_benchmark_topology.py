@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from matplotlib import rcParams
 from matplotlib.collections import LineCollection
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 from matplotlib.figure import Figure
 from matplotlib.patches import Circle
 
@@ -41,6 +41,10 @@ mat = fig.add_axes([274 / 551, 49 / 273, 214 / 551, 214 / 273])
 cmap = LinearSegmentedColormap.from_list("weights", [
     (0, "#F5F5F6"), (0.15, "#C0CBE8"), (0.35, "#8C9EDB"),
     (0.55, "#5169C2"), (0.80, "#212EA7"), (1, "#00008B")], N=512)
+# Only the zero-weight color changes. Preserve the blue scale for all positive weights.
+colors = cmap(np.arange(cmap.N))
+colors[0] = (1, 1, 1, 1)
+cmap = ListedColormap(colors, name="weights")
 grid = np.arange(n + 1) + 0.5
 heat = mat.pcolormesh(grid, grid, W, cmap=cmap, vmin=0, vmax=0.7,
                       edgecolors="white", linewidth=0.36, antialiased=False)
@@ -61,12 +65,3 @@ cb.outline.set(linewidth=0.35, edgecolor="#ABABAB")
 cb.solids.set_rasterized(False)
 cb.solids.set_edgecolor("face")
 bar.tick_params(labelsize=8.4, length=2.3, width=0.5, pad=2.4)
-cb.set_label(r"Weight ${w_{ij}}$", fontsize=10.2, labelpad=4.7)
-
-for x, title in [(123, "(a)  Communication graph"),
-                 (381, r"(b)  Metropolis weight matrix $\mathbf{W}$")]:
-    fig.text(x / 551, 12 / 273, title, ha="center", va="center", fontsize=12)
-
-out = Path(__file__).resolve().parent
-fig.savefig(out / "BenchmarkTopology.png", dpi=1000)
-fig.savefig(out / "BenchmarkTopology.pdf")

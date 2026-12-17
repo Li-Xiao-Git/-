@@ -1,11 +1,10 @@
 # Reproduction
 
-The network used in all ten protocols is shown in [Figure 5](#figure-5). The simulation results in [Table VI](#table-vi) and [Figure 6](#figure-6) are obtained using [`benchmark_lightcomm.py`](benchmark_lightcomm.py), which requires only **Python 3**, **NumPy**, and **Matplotlib**.
+The network used in all ten protocols is shown in [Figure 5](#figure-5). The simulation results in [Table VI](#table-vi) and [Figure 6](#figure-6) are obtained using [`benchmark_lightcomm.py`](benchmark_lightcomm.py).
 
 ## Python
 
 ```sh
-python3 -m pip install numpy matplotlib
 python3 benchmark_lightcomm.py
 ```
 

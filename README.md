@@ -19,7 +19,7 @@ With the base seed fixed at `20261204`, the shared data for trial `r` are genera
 
 Under this configuration, running `python3 benchmark_lightcomm.py` generates [`benchmark_results.json`](benchmark_results.json), [`benchmark_metrics.csv`](benchmark_metrics.csv), and [`benchmark_table.tex`](benchmark_table.tex), with the JSON file containing the simulation settings, graph spectral properties, MSE curves, and performance metrics.
 
-For ease of comparison, the corresponding metrics are summarized in the CSV file and formatted as table entries for Table VI.
+For ease of comparison, the corresponding metrics are summarized in the CSV file and formatted as table entries for TableaVI.
 
 | Protocol | R<sub>pkt</sub> | R<sub>comm</sub> | MSE (dB) | T<sub>conv</sub> (rounds) |
 | :--- | ---: | ---: | ---: | ---: |
@@ -38,7 +38,7 @@ For ease of comparison, the corresponding metrics are summarized in the CSV file
 
 Based on these results, Figure 5 is automatically generated and exported in [PDF](BenchmarkResults.pdf), [EPS](BenchmarkResults.eps), [SVG](BenchmarkResults.svg), and [PNG](BenchmarkResults.png) formats under the common filename `BenchmarkResults`.
 
-[![Figure 5. Learning curves, rate vs. accuracy, and rate vs. convergence for the ten protocols.](BenchmarkResults-preview.png)](BenchmarkResults.pdf)
+[![Figure 5. Learning curves, rate vs. accuracy, and rate vs. convergence for the ten protocols.](BenchmarkResults.png)](BenchmarkResults.pdf)
 
 The figure can also be regenerated directly from the saved JSON file using [`generate_benchmark_figure.py`](generate_benchmark_figure.py) without repeating the simulations.
 

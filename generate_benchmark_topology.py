@@ -1,4 +1,6 @@
-"""Fig. 5. Save one PNG and one PDF next to this script."""
+"""
+Fig. 5
+"""
 from pathlib import Path
 
 import numpy as np

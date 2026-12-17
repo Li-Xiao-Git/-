@@ -1,14 +1,16 @@
-"""Fig 5"""
-from pathlib import Path
-
+"""
+Fig 5
+"""
 import numpy as np
+
 from matplotlib import rcParams
 from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 from matplotlib.figure import Figure
 from matplotlib.patches import Circle
+from pathlib import Path
 
-# Original 20-node network and Metropolis weights. Rows are receivers, columns are senders.
+
 n = 20
 points = np.random.default_rng(20261204).random((n, 2))
 dist = np.linalg.norm(points[:, None] - points[None, :], axis=2)
@@ -41,7 +43,7 @@ mat = fig.add_axes([274 / 551, 49 / 273, 214 / 551, 214 / 273])
 cmap = LinearSegmentedColormap.from_list("weights", [
     (0, "#F5F5F6"), (0.15, "#C0CBE8"), (0.35, "#8C9EDB"),
     (0.55, "#5169C2"), (0.80, "#212EA7"), (1, "#00008B")], N=512)
-# Only the zero-weight color changes. Preserve the blue scale for all positive weights.
+
 colors = cmap(np.arange(cmap.N))
 colors[0] = (1, 1, 1, 1)
 cmap = ListedColormap(colors, name="weights")

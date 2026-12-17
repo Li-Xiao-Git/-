@@ -1,16 +1,20 @@
 """
-Fig 6: Read benchmark_results.json and export the figure in vector and raster formats.
+Fig 6
 """
 from __future__ import annotations
+
 import json
-from pathlib import Path
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+matplotlib.use("Agg")
+
 from matplotlib.colors import BoundaryNorm
 from matplotlib.ticker import LogLocator, StrMethodFormatter
 from matplotlib.lines import Line2D
+from pathlib import Path
+
 
 HERE = Path(__file__).resolve().parent
 

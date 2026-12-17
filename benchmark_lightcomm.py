@@ -1,33 +1,5 @@
 """
-Reproducible benchmark of communication rate, mean squared error (MSE),
-and rounds to convergence.
-
-Run with
-    python3 benchmark_lightcomm.py
-
-Dependencies
-    NumPy and Matplotlib (Agg backend, no TeX installation required)
-
-Output files in the script directory
-    benchmark_results.json    Configuration, graph statistics, MSE curves, and metrics
-    benchmark_metrics.csv     Flat table of metrics
-    benchmark_table.tex       LaTeX table rows for the paper
-    BenchmarkResults.pdf, .eps, .svg, .png
-        Three-panel figure in vector and raster formats.
-        Edit generate_benchmark_figure.py to change the figure.
-
-All protocols use the same ATC diffusion LMS estimator on the same graph,
-with identical regressors, measurement noise, and initial estimates. Only the
-communication layer varies. A single generator produces the shared data for
-each Monte Carlo trial. For protocol index m in trial r, np.random.default_rng
-uses a seed offset of 10000 * r + 100 * m from the base seed for communication.
-This makes the comparisons paired and reproducible.
-
-For protocols that renormalize rows, the weight of a silent link moves to
-the receiver's self-loop. A full-vector transmission sends one M-dimensional
-vector over one directed edge. Each unquantized component uses a 32-bit float,
-and each quantized component uses B bits. The bit-normalized rate R_comm
-measures equivalent full-precision packets per node per round.
+Table VI
 """
 from __future__ import annotations
 import csv                
@@ -35,7 +7,7 @@ import json
 import time               
 from pathlib import Path  
 import numpy as np
-        
+
 HERE = Path(__file__).resolve().parent
 # ===========================================================================
 # Global simulation settings

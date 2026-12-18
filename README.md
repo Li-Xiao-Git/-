@@ -1,4 +1,4 @@
-# Benchmark Dataset and Source Code for Communication-Efficient Distributed Estimation Protocols
+# Benchmark Dataset and Source Code for Communication-Efficient Distributed Estimation Approaches and Strategies
 
 The network used in all ten protocols is shown in [Figure 5](#figure-5), is obtained using [`generate_benchmark_topology.py`](generate_benchmark_topology.py). 
 
